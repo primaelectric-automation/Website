@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prima Electric — Reliable Electrical Solutions</title>
+  <link rel="icon" type="image/jpeg" href="../assets/logo.jpeg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { color: #222; line-height: 1.6; }
+    header { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand .logo { font-size: 1.3rem; font-weight: bold; color: #facc15; }
+    .lang-select {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option {
+      background: #0f172a;
+      color: #fff;
+    }
+    .hero { background: #1e293b; color: #fff; text-align: center; padding: 70px 20px; }
+    .hero-logos {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-logo { height: 84px; width: auto; border-radius: 10px; object-fit: contain; }
+    .hero-teco {
+      height: 84px;
+      width: auto;
+      border-radius: 10px;
+      background: #fff;
+      padding: 8px 14px;
+      object-fit: contain;
+    }
+    .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
+    .hero p { max-width: 600px; margin: 0 auto 24px; color: #cbd5e1; }
+    .btn { display: inline-block; background: #facc15; color: #0f172a; padding: 12px 24px; text-decoration: none; font-weight: bold; border-radius: 6px; }
+    section { max-width: 1000px; margin: 0 auto; padding: 50px 20px; }
+    .partner-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 24px;
+      background: #f8fafc;
+      margin-bottom: 36px;
+    }
+    .partner-logos {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .partner-logos img {
+      height: 64px;
+      width: auto;
+      border-radius: 8px;
+      background: #fff;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+      object-fit: contain;
+    }
+    .partner-divider {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #64748b;
+    }
+    .partner-badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: bold;
+      color: #0f172a;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .partner-info h2 { margin-bottom: 6px; color: #0f172a; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-top: 24px; }
+    .card { border: 1px solid #e2e8f0; border-radius: 8px; padding: 20px; background: #f8fafc; }
+    .card h3 { margin-bottom: 8px; color: #0f172a; }
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    a.card:hover {
+      transform: translateY(-4px);
+      border-color: #facc15;
+    }
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 20px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo.jpeg" alt="Prima Electric Logo">
+      <span class="logo">Prima Electric</span>
+    </a>
+    <select class="lang-select" onchange="if (this.value) window.location.href = this.value;" aria-label="Select Language">
+      <option value="../index.html">ID - Indonesia</option>
+      <option value="index.html" selected>EN - English</option>
+      <option value="../ch/index.html">中文 - Mandarin</option>
+    </select>
+  </header>
+
+  <div class="hero">
+    <div class="hero-logos">
+      <img class="hero-logo" src="../assets/logo.jpeg" alt="Prima Electric">
+      <img class="hero-teco" src="../assets/teco.png" alt="TECO Distributor">
+    </div>
+    <h1>Reliable Electrical Solutions</h1>
+    <p>Providing high-quality electrical products and installation services for residential, commercial, and industrial needs.</p>
+    <a href="#contact" class="btn">Contact Us</a>
+  </div>
+
+  <section id="distributor">
+    <div class="partner-box">
+      <div class="partner-logos">
+        <img src="../assets/logo.jpeg" alt="Prima Electric">
+        <span class="partner-divider" aria-hidden="true">×</span>
+        <img src="../assets/teco.png" alt="TECO Distributor">
+      </div>
+      <div class="partner-info">
+        <span class="partner-badge">Taiwan Industrial Partner</span>
+        <h2>Authorized TECO Distributor</h2>
+        <p>Supplying TECO industrial electric motors, inverters, and electrical components from Taiwan for projects, buildings, and factories.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2>Our Services & Products</h2>
+    <div class="grid">
+      <a href="../komponen.html" class="card">
+        <h3>Electrical Components</h3>
+        <p>Cables, switches, circuit breakers, LED lighting, and certified installation supplies.</p>
+      </a>
+      <a href="../panel.html" class="card">
+        <h3>Panels & Distribution</h3>
+        <p>Custom assembly and maintenance of electrical panels for buildings and factories.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>Email: info@primaelectric.com</p>
+    <p>WhatsApp: +62 812-3456-7890</p>
+  </section>
+
+  <footer>
+    &copy; 2026 Prima Electric. All rights reserved.
+  </footer>
+
+</body>
+</html>
