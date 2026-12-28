@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komponen Listrik — Prima Electric</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { color: #222; line-height: 1.6; background: #f8fafc; }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand .logo { font-size: 1.3rem; font-weight: bold; color: #facc15; }
+    .lang-select {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+
+    .page-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .page-header h1 { font-size: 2rem; margin-bottom: 10px; }
+    .page-header p { max-width: 650px; margin: 0 auto; color: #cbd5e1; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: #facc15;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    section { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .product-item {
+      display: flex;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 20px;
+      align-items: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .product-item:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .product-img {
+      width: 220px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #0f172a;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .product-info h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .product-info p {
+      color: #475569;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .spec-list li::before {
+      content: "• ";
+      color: #eab308;
+      font-weight: bold;
+    }
+
+    .btn-datasheet {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+    .btn-datasheet:hover {
+      background: #1e293b;
+      color: #facc15;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .product-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .product-img {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Logo Prima Electric">
+      <span class="logo">Prima Electric</span>
+    </a>
+    <select class="lang-select" onchange="if (this.value) window.location.href = this.value;" aria-label="Pilih Bahasa">
+      <option value="komponen-listrik.html" selected>ID - Indonesia</option>
+      <option value="en/komponen-listrik.html">EN - English</option>
+      <option value="ch/komponen-listrik.html">中文 - Mandarin</option>
+    </select>
+  </header>
+
+  <div class="page-header">
+    <a href="index.html" class="back-link">&larr; Kembali ke Beranda</a>
+    <h1>Komponen Listrik</h1>
+    <p>Kabel, sakelar, MCB, lampu LED, dan perlengkapan instalasi standar SNI untuk kebutuhan rumah tangga, komersial, dan industri.</p>
+  </div>
+
+  <section id="katalog">
+    <div class="product-list">
+
+      <!-- Produk 1: Kabel Listrik -->
+      <article class="product-item">
+        <img src="assets/kabel-sni.jpg" alt="Kabel Listrik NYM & NYY" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Standar SNI</span>
+          <h3>Kabel Listrik NYM &amp; NYY</h3>
+          <p>Kabel instalasi berbahan konduktor tembaga murni dengan isolasi PVC berkualitas tinggi untuk instalasi dalam gedung maupun bawah tanah.</p>
+          <ul class="spec-list">
+            <li>Ukuran: 1.5 mm² – 16 mm²</li>
+            <li>Tegangan: 300/500V &amp; 0.6/1kV</li>
+            <li>Sertifikasi: SNI &amp; LMK</li>
+          </ul>
+          <a href="datasheets/datasheet-kabel-nym-nyy.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 2: MCB -->
+      <article class="product-item">
+        <img src="assets/mcb.jpg" alt="MCB Miniature Circuit Breaker" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Proteksi</span>
+          <h3>MCB (Miniature Circuit Breaker)</h3>
+          <p>Pengaman otomatis terhadap beban lebih dan hubung singkat untuk distribusi listrik satu fasa maupun tiga fasa di panel rumah dan industri.</p>
+          <ul class="spec-list">
+            <li>Arus Nominal: 2A – 63A</li>
+            <li>Kapasitas Pemutusan: 4.5 kA – 10 kA</li>
+            <li>Tipe: 1P, 2P, 3P</li>
+          </ul>
+          <a href="datasheets/datasheet-mcb.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 3: Sakelar & Stop Kontak -->
+      <article class="product-item">
+        <img src="assets/sakelar.jpg" alt="Sakelar dan Stop Kontak" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Instalasi</span>
+          <h3>Sakelar &amp; Stop Kontak</h3>
+          <p>Perangkat sakelar dan stop kontak tahan panas dengan desain modern, kontak kuningan presisi, dan sistem pemasangan inbow maupun outbow.</p>
+          <ul class="spec-list">
+            <li>Arus: 10A – 16A / 250V</li>
+            <li>Material: Polycarbonate anti-api</li>
+            <li>Standar: SNI</li>
+          </ul>
+          <a href="datasheets/datasheet-sakelar-stopkontak.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 4: Lampu LED -->
+      <article class="product-item">
+        <img src="assets/lampu-led.jpg" alt="Lampu LED Industri dan Komersial" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Hemat Energi</span>
+          <h3>Lampu LED Komersial &amp; Industri</h3>
+          <p>Solusi pencahayaan efisiensi tinggi dengan daya tahan lama untuk kantor, ruko, gudang, maupun area produksi pabrik.</p>
+          <ul class="spec-list">
+            <li>Daya: 9W – 150W</li>
+            <li>Suhu Warna: 3000K / 4000K / 6500K</li>
+            <li>Proteksi: IP20 – IP65</li>
+          </ul>
+          <a href="datasheets/datasheet-lampu-led.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Prima Electric. Hak cipta dilindungi.
+  </footer>
+
+</body>
+</html>

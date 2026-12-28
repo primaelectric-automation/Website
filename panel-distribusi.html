@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel &amp; Distribusi — Prima Electric</title>
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { color: #222; line-height: 1.6; background: #f8fafc; }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand .logo { font-size: 1.3rem; font-weight: bold; color: #facc15; }
+    .lang-select {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+
+    .page-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .page-header h1 { font-size: 2rem; margin-bottom: 10px; }
+    .page-header p { max-width: 650px; margin: 0 auto; color: #cbd5e1; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: #facc15;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    section { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .product-item {
+      display: flex;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 20px;
+      align-items: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .product-item:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .product-img {
+      width: 220px;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #0f172a;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .product-info h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .product-info p {
+      color: #475569;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .spec-list li::before {
+      content: "• ";
+      color: #eab308;
+      font-weight: bold;
+    }
+
+    .btn-datasheet {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+    .btn-datasheet:hover {
+      background: #1e293b;
+      color: #facc15;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .product-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .product-img {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">
+      <img src="assets/logo.jpeg" alt="Logo Prima Electric">
+      <span class="logo">Prima Electric</span>
+    </a>
+    <select class="lang-select" onchange="if (this.value) window.location.href = this.value;" aria-label="Pilih Bahasa">
+      <option value="panel-distribusi.html" selected>ID - Indonesia</option>
+      <option value="en/panel-distribusi.html">EN - English</option>
+      <option value="ch/panel-distribusi.html">中文 - Mandarin</option>
+    </select>
+  </header>
+
+  <div class="page-header">
+    <a href="index.html" class="back-link">&larr; Kembali ke Beranda</a>
+    <h1>Panel &amp; Distribusi</h1>
+    <p>Perakitan dan perawatan panel listrik untuk gedung maupun pabrik dengan tata letak aman, rapi, dan sesuai standar.</p>
+  </div>
+
+  <section id="katalog">
+    <div class="product-list">
+
+      <!-- Panel 1: MDP / SDP -->
+      <article class="product-item">
+        <img src="assets/panel-distribusi.jpeg" alt="Panel Distribusi Utama MDP & SDP" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Distribusi Utama</span>
+          <h3>Panel Distribusi Utama (MDP &amp; SDP)</h3>
+          <p>Panel pembagi daya utama dan sub-distribusi untuk gedung bertingkat, pusat komersial, serta fasilitas industri dengan proteksi MCCB dan busbar tembaga.</p>
+          <ul class="spec-list">
+            <li>Tegangan: 380/400V 3-Fasa</li>
+            <li>Arus: 250A – 2500A</li>
+            <li>Enclosure: Powder Coating IP42 – IP54</li>
+          </ul>
+          <a href="datasheets/datasheet-panel-mdp-sdp.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+      <!-- Panel 2: ATS / AMF -->
+      <article class="product-item">
+        <img src="assets/panel-distribusi.jpeg" alt="Panel ATS AMF Genset" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Backup Daya</span>
+          <h3>Panel ATS / AMF (Genset Otomatis)</h3>
+          <p>Sistem transfer daya otomatis antara PLN dan genset untuk menjaga kontinuitas suplai listrik tanpa jeda kritis pada gedung dan pabrik.</p>
+          <ul class="spec-list">
+            <li>Kontrol: Automatic Transfer &amp; Start/Stop</li>
+            <li>Interlock: Mekanis &amp; Elektrikal</li>
+            <li>Kapasitas: Custom sesuai beban</li>
+          </ul>
+          <a href="datasheets/datasheet-panel-ats-amf.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+      <!-- Panel 3: Capacitor Bank -->
+      <article class="product-item">
+        <img src="assets/panel-distribusi.jpeg" alt="Panel Capacitor Bank APFC" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Efisiensi Daya</span>
+          <h3>Panel Capacitor Bank (APFC)</h3>
+          <p>Panel koreksi faktor daya otomatis untuk menekan denda kVARh PLN, menstabilkan tegangan, dan mengoptimalkan kapasitas trafo.</p>
+          <ul class="spec-list">
+            <li>Target Power Factor: &ge; 0.95 – 0.99</li>
+            <li>Controller: Digital Multi-Step APFC</li>
+            <li>Proteksi: Fuse / MCB &amp; Cooling Fan</li>
+          </ul>
+          <a href="datasheets/datasheet-panel-capacitor-bank.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+      <!-- Panel 4: Panel Kontrol & Monitoring -->
+      <article class="product-item">
+        <img src="assets/panel-distribusi.jpeg" alt="Panel Kontrol & Monitoring" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Kontrol &amp; Proteksi</span>
+          <h3>Panel Kontrol &amp; Monitoring</h3>
+          <p>Perakitan panel kontrol motor, timer/jadwal beban, serta indikator status dan metering digital untuk kemudahan inspeksi operasional.</p>
+          <ul class="spec-list">
+            <li>Komponen: MCCB, MCB, Timer, Power Meter</li>
+            <li>Wiring: Trunking rapi &amp; label sirkuit</li>
+            <li>Layanan: Perakitan, FAT &amp; Maintenance</li>
+          </ul>
+          <a href="datasheets/datasheet-panel-kontrol.pdf" class="btn-datasheet" download>
+            &#128196; Download Datasheet (PDF)
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Prima Electric. Hak cipta dilindungi.
+  </footer>
+
+</body>
+</html>
