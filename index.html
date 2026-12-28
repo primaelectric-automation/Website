@@ -7,6 +7,7 @@
   <link rel="icon" type="image/jpeg" href="assets/logo.jpeg">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    html { scroll-behavior: smooth; }
     body { color: #222; line-height: 1.6; }
     header { background: #0f172a; color: #fff; padding: 14px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; }
     .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
@@ -127,6 +128,60 @@
       flex: 1;
     }
     .card h3 { margin-bottom: 8px; color: #0f172a; }
+
+    /* Bagian Kontak */
+    .kontak-wrapper {
+      background: #1e293b;
+      color: #f8fafc;
+      padding: 50px 20px;
+      border-top: 4px solid #facc15;
+    }
+    .kontak-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .kontak-container h2 {
+      color: #facc15;
+      margin-bottom: 8px;
+    }
+    .kontak-container p.subtext {
+      color: #cbd5e1;
+      margin-bottom: 24px;
+    }
+    .kontak-list {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .kontak-item {
+      background: #0f172a;
+      color: #fff;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      font-size: 0.95rem;
+    }
+    .kontak-item:hover {
+      transform: translateY(-2px);
+      border-color: #facc15;
+    }
+    .kontak-item strong {
+      color: #facc15;
+    }
+
+    /* Footer Bawah */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      border-top: 1px solid #1e293b;
+    }
   </style>
 </head>
 <body>
@@ -169,33 +224,40 @@
   </section>
 
   <section id="layanan">
-        <h2>Layanan & Produk Kami</h2>
-        <div class="grid">
-
-            <a href="komponen-listrik.html" class="card" style="color: inherit; text-decoration: none;">
-            <img src="assets/komponen.png" alt="Komponen Listrik" class="card-img">
-            <div class="card-body">
-                <h3>Komponen Listrik</h3>
-                <p>Kabel, sakelar, MCB, lampu LED, dan perlengkapan instalasi standar SNI.</p>
-            </div>
-            </a>
-
-            <a href="panel-distribusi.html" class="card" style="color: inherit; text-decoration: none;">
-            <img src="assets/panel-distribusi.jpeg" alt="Panel & Distribusi" class="card-img">
-            <div class="card-body">
-                <h3>Panel & Distribusi</h3>
-                <p>Perakitan panel listrik untuk gedung maupun pabrik.</p>
-            </div>
-            </a>
-
+    <h2>Layanan & Produk Kami</h2>
+    <div class="grid">
+      <a href="komponen-listrik.html" class="card">
+        <img src="assets/komponen.png" alt="Komponen Listrik" class="card-img">
+        <div class="card-body">
+          <h3>Komponen Listrik</h3>
+          <p>Kabel, sakelar, MCB, lampu LED, dan perlengkapan instalasi standar SNI.</p>
         </div>
-        </section>
+      </a>
 
-  <section id="kontak">
-    <h2>Kontak</h2>
-    <p>Email: primaelectric@gmail.com</p>
-    <p>WhatsApp: +62 812-8767-060</p>
+      <a href="panel-distribusi.html" class="card">
+        <img src="assets/panel-distribusi.jpeg" alt="Panel & Distribusi" class="card-img">
+        <div class="card-body">
+          <h3>Panel & Distribusi</h3>
+          <p>Perakitan panel listrik untuk gedung maupun pabrik.</p>
+        </div>
+      </a>
+    </div>
   </section>
+
+  <div id="kontak" class="kontak-wrapper">
+    <div class="kontak-container">
+      <h2>Hubungi Kami</h2>
+      <p class="subtext">Siap membantu kebutuhan kelistrikan rumah tangga, komersial, dan industri Anda.</p>
+      <div class="kontak-list">
+        <a href="mailto:primaelectric@gmail.com" class="kontak-item">
+          <strong>Email:</strong> primaelectric@gmail.com
+        </a>
+        <a href="https://wa.me/628128767060" target="_blank" rel="noopener noreferrer" class="kontak-item">
+          <strong>WhatsApp:</strong> +62 812-8767-060
+        </a>
+      </div>
+    </div>
+  </div>
 
   <footer>
     &copy; 2026 Prima Electric. Hak cipta dilindungi.
