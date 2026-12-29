@@ -76,14 +76,39 @@
       transform: translateY(-2px);
     }
 
-    .product-img {
-      width: 220px;
-      height: 180px;
-      object-fit: cover;
+    .gallery-trigger {
+      position: relative;
+      width: 240px;
+      height: 185px;
       border-radius: 8px;
+      overflow: hidden;
       border: 1px solid #e2e8f0;
       background: #f1f5f9;
       flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .gallery-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .gallery-trigger:hover img {
+      transform: scale(1.04);
+    }
+    .gallery-count {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #facc15;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
     }
 
     .product-info {
@@ -115,7 +140,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px 18px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       font-size: 0.88rem;
       color: #334155;
     }
@@ -125,22 +150,144 @@
       font-weight: bold;
     }
 
-    .btn-datasheet {
+    .btn-gallery {
       display: inline-flex;
       align-items: center;
       gap: 8px;
       background: #0f172a;
       color: #fff;
-      padding: 10px 18px;
+      border: none;
+      padding: 9px 16px;
       border-radius: 6px;
-      text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: bold;
-      transition: background 0.2s ease;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
     }
-    .btn-datasheet:hover {
+    .btn-gallery:hover {
       background: #1e293b;
       color: #facc15;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      gap: 16px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .lightbox-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+    .lightbox-counter {
+      color: #facc15;
+      font-size: 0.92rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .lightbox-close {
+      background: rgba(30, 41, 59, 0.9);
+      color: #fff;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      color: #facc15;
+      border-color: #facc15;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 1100px;
+      width: 100%;
+      margin: 14px auto;
+      min-height: 0;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      background: #0f172a;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      border: 1px solid #475569;
+      width: 48px;
+      height: 56px;
+      border-radius: 10px;
+      font-size: 1.6rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-nav:hover {
+      color: #facc15;
+      border-color: #facc15;
+    }
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+
+    .lightbox-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      justify-content: center;
+    }
+    .lightbox-thumb {
+      width: 76px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #1e293b;
+    }
+    .lightbox-thumb:hover {
+      opacity: 0.9;
+    }
+    .lightbox-thumb.is-active {
+      border-color: #facc15;
+      opacity: 1;
     }
 
     footer {
@@ -157,9 +304,14 @@
         flex-direction: column;
         align-items: stretch;
       }
-      .product-img {
+      .gallery-trigger {
         width: 100%;
-        height: 200px;
+        height: 210px;
+      }
+      .lightbox-nav {
+        width: 40px;
+        height: 46px;
+        font-size: 1.3rem;
       }
     }
   </style>
@@ -185,86 +337,291 @@
   </div>
 
   <section id="katalog">
-    <div class="product-list">
-
-      <!-- Panel 1: MDP / SDP -->
-      <article class="product-item">
-        <img src="assets/panel-distribusi.jpeg" alt="Panel Distribusi Utama MDP & SDP" class="product-img">
-        <div class="product-info">
-          <span class="product-badge">Distribusi Utama</span>
-          <h3>Panel Distribusi Utama (MDP &amp; SDP)</h3>
-          <p>Panel pembagi daya utama dan sub-distribusi untuk gedung bertingkat, pusat komersial, serta fasilitas industri dengan proteksi MCCB dan busbar tembaga.</p>
-          <ul class="spec-list">
-            <li>Tegangan: 380/400V 3-Fasa</li>
-            <li>Arus: 250A – 2500A</li>
-            <li>Enclosure: Powder Coating IP42 – IP54</li>
-          </ul>
-          <a href="datasheets/datasheet-panel-mdp-sdp.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
-          </a>
-        </div>
-      </article>
-
-      <!-- Panel 2: ATS / AMF -->
-      <article class="product-item">
-        <img src="assets/panel-distribusi.jpeg" alt="Panel ATS AMF Genset" class="product-img">
-        <div class="product-info">
-          <span class="product-badge">Backup Daya</span>
-          <h3>Panel ATS / AMF (Genset Otomatis)</h3>
-          <p>Sistem transfer daya otomatis antara PLN dan genset untuk menjaga kontinuitas suplai listrik tanpa jeda kritis pada gedung dan pabrik.</p>
-          <ul class="spec-list">
-            <li>Kontrol: Automatic Transfer &amp; Start/Stop</li>
-            <li>Interlock: Mekanis &amp; Elektrikal</li>
-            <li>Kapasitas: Custom sesuai beban</li>
-          </ul>
-          <a href="datasheets/datasheet-panel-ats-amf.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
-          </a>
-        </div>
-      </article>
-
-      <!-- Panel 3: Capacitor Bank -->
-      <article class="product-item">
-        <img src="assets/panel-distribusi.jpeg" alt="Panel Capacitor Bank APFC" class="product-img">
-        <div class="product-info">
-          <span class="product-badge">Efisiensi Daya</span>
-          <h3>Panel Capacitor Bank (APFC)</h3>
-          <p>Panel koreksi faktor daya otomatis untuk menekan denda kVARh PLN, menstabilkan tegangan, dan mengoptimalkan kapasitas trafo.</p>
-          <ul class="spec-list">
-            <li>Target Power Factor: &ge; 0.95 – 0.99</li>
-            <li>Controller: Digital Multi-Step APFC</li>
-            <li>Proteksi: Fuse / MCB &amp; Cooling Fan</li>
-          </ul>
-          <a href="datasheets/datasheet-panel-capacitor-bank.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
-          </a>
-        </div>
-      </article>
-
-      <!-- Panel 4: Panel Kontrol & Monitoring -->
-      <article class="product-item">
-        <img src="assets/panel-distribusi.jpeg" alt="Panel Kontrol & Monitoring" class="product-img">
-        <div class="product-info">
-          <span class="product-badge">Kontrol &amp; Proteksi</span>
-          <h3>Panel Kontrol &amp; Monitoring</h3>
-          <p>Perakitan panel kontrol motor, timer/jadwal beban, serta indikator status dan metering digital untuk kemudahan inspeksi operasional.</p>
-          <ul class="spec-list">
-            <li>Komponen: MCCB, MCB, Timer, Power Meter</li>
-            <li>Wiring: Trunking rapi &amp; label sirkuit</li>
-            <li>Layanan: Perakitan, FAT &amp; Maintenance</li>
-          </ul>
-          <a href="datasheets/datasheet-panel-kontrol.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
-          </a>
-        </div>
-      </article>
-
-    </div>
+    <div class="product-list" id="productList"></div>
   </section>
+
+  <!-- Modal Lightbox Galeri -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-top">
+      <div>
+        <div class="lightbox-title" id="lightboxTitle">Galeri Panel</div>
+        <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+      </div>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Tutup galeri">&times;</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Gambar sebelumnya">&#8249;</button>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Gambar berikutnya">&#8250;</button>
+    </div>
+
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+  </div>
 
   <footer>
     &copy; 2026 Prima Electric. Hak cipta dilindungi.
   </footer>
+
+  <script>
+    // Sesuaikan ekstensi (.jpg / .jpeg / .png) dan jumlah foto per folder bila perlu.
+    // Karena browser tidak bisa membaca isi folder lokal secara otomatis dari HTML statis,
+    // daftar kandidat file diuji dengan onload/onerror; file yang tidak ada otomatis dilewati.
+    const BASE_DIR = "panel_listrik";
+    const FALLBACK_IMG = "assets/panel-distribusi.jpeg";
+    const EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+    const MAX_PHOTOS_PER_FOLDER = 12;
+
+    const PANELS = [
+      {
+        folder: "panel_distribusi",
+        badge: "Distribusi Utama",
+        title: "Panel Distribusi Utama (MDP & SDP)",
+        desc: "Panel pembagi daya utama dan sub-distribusi untuk gedung bertingkat, pusat komersial, serta fasilitas industri dengan proteksi MCCB dan busbar tembaga.",
+        specs: ["Tegangan: 380/400V 3-Fasa", "Arus: 250A – 2500A", "Enclosure: Powder Coating IP42 – IP54"]
+      },
+      {
+        folder: "panel_ats_amf",
+        badge: "Backup Daya",
+        title: "Panel ATS / AMF (Genset Otomatis)",
+        desc: "Sistem transfer daya otomatis antara PLN dan genset untuk menjaga kontinuitas suplai listrik tanpa jeda kritis pada gedung dan pabrik.",
+        specs: ["Kontrol: Automatic Transfer & Start/Stop", "Interlock: Mekanis & Elektrikal", "Kapasitas: Custom sesuai beban"]
+      },
+      {
+        folder: "pnel_cos_manual",
+        badge: "Changeover Manual",
+        title: "Panel COS Manual (Changeover Switch)",
+        desc: "Saklar pemindah sumber daya manual antara suplai utama dan cadangan dengan isolasi aman untuk kebutuhan operasional terukur.",
+        specs: ["Operasi: Manual Transfer Switch", "Proteksi: Isolasi antar sumber", "Aplikasi: Gedung & bengkel"]
+      },
+      {
+        folder: "panel_kapasitor_bank",
+        badge: "Efisiensi Daya",
+        title: "Panel Capacitor Bank (APFC)",
+        desc: "Panel koreksi faktor daya otomatis untuk menekan denda kVARh PLN, menstabilkan tegangan, dan mengoptimalkan kapasitas trafo.",
+        specs: ["Target Power Factor: ≥ 0.95 – 0.99", "Controller: Digital Multi-Step APFC", "Proteksi: Fuse / MCB & Cooling Fan"]
+      },
+      {
+        folder: "panel_kontrol_motor",
+        badge: "Kontrol Motor",
+        title: "Panel Kontrol Motor",
+        desc: "Panel pengasutan dan pengamanan motor listrik industri dengan kontaktor, thermal overload relay, serta indikator status lokal.",
+        specs: ["Proteksi: Overload & Short Circuit", "Kontrol: Push button / Selector", "Integrasi: Interlock & alarm"]
+      },
+      {
+        folder: "panel_star_delta",
+        badge: "Starting Motor",
+        title: "Panel Star-Delta",
+        desc: "Rangkaian pengasutan motor induksi 3-fasa bertahap untuk menekan lonjakan arus awal (inrush current) pada beban menengah.",
+        specs: ["Metode: Wye-Delta Timer", "Aplikasi: Pompa, blower, kompresor", "Komponen: Contactor & Timer"]
+      },
+      {
+        folder: "panel_mcc",
+        badge: "Pusat Kontrol",
+        title: "Panel MCC (Motor Control Center)",
+        desc: "Sistem distribusi dan kendali terpusat untuk banyak motor dalam satu kompartemen modular agar perawatan lebih cepat.",
+        specs: ["Struktur: Modular / Compartmented", "Metering: Arus, tegangan & status", "Standar: Industri & pabrik"]
+      },
+      {
+        folder: "panel_kontrol_trafo",
+        badge: "Transformator",
+        title: "Panel Kontrol Trafo",
+        desc: "Panel pemantauan dan proteksi transformator daya termasuk indikasi suhu, trip alarm, serta koordinasi sistem distribusi.",
+        specs: ["Monitoring: Suhu & status proteksi", "Keamanan: Alarm & trip interlock", "Aplikasi: Gardu & fasilitas HV/LV"]
+      },
+      {
+        folder: "panel_control_time_switch",
+        badge: "Penjadwalan",
+        title: "Panel Control & Time Switch",
+        desc: "Panel otomatisasi jadwal beban seperti penerangan kawasan, pompa, atau sirkulasi berbasis timer/time switch terprogram.",
+        specs: ["Kontrol: Auto / Manual / Off", "Komponen: Time Switch, MCB, Relay", "Wiring: Trunking rapi & berlabel"]
+      },
+      {
+        folder: "box_panel",
+        badge: "Enclosure",
+        title: "Box Panel",
+        desc: "Kotak panel pelindung komponen listrik dengan finishing rapi untuk instalasi indoor maupun outdoor sesuai kebutuhan lapangan.",
+        specs: ["Material: Plat besi / powder coating", "Kustom: Ukuran & cutout sesuai desain", "Aksesori: Kunci, gasket & mounting"]
+      }
+    ];
+
+    const productListEl = document.getElementById("productList");
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxTitleEl = document.getElementById("lightboxTitle");
+    const lightboxCounterEl = document.getElementById("lightboxCounter");
+    const lightboxImgEl = document.getElementById("lightboxImg");
+    const lightboxThumbsEl = document.getElementById("lightboxThumbs");
+    const lightboxCloseEl = document.getElementById("lightboxClose");
+    const lightboxPrevEl = document.getElementById("lightboxPrev");
+    const lightboxNextEl = document.getElementById("lightboxNext");
+
+    const galleryStore = new Map();
+    let activeFolder = null;
+    let activeIndex = 0;
+
+    function probeImage(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function discoverFolderImages(folder) {
+      const found = [];
+      for (let i = 1; i <= MAX_PHOTOS_PER_FOLDER; i++) {
+        let matched = null;
+        for (const ext of EXTENSIONS) {
+          const candidate = `${BASE_DIR}/${folder}/${i}.${ext}`;
+          const ok = await probeImage(candidate);
+          if (ok) {
+            matched = ok;
+            break;
+          }
+        }
+        if (matched) {
+          found.push(matched);
+        } else if (i > 1) {
+          // Berhenti jika nomor berurutan sudah terputus
+          break;
+        }
+      }
+      return found.length ? found : [FALLBACK_IMG];
+    }
+
+    function renderCards() {
+      productListEl.innerHTML = PANELS.map((panel) => `
+        <article class="product-item" data-folder="${panel.folder}">
+          <button type="button" class="gallery-trigger" data-open-folder="${panel.folder}" aria-label="Buka galeri ${panel.title}">
+            <img src="${BASE_DIR}/${panel.folder}/1.jpg" alt="${panel.title}" class="cover-img">
+            <span class="gallery-count" data-count-for="${panel.folder}">Galeri</span>
+          </button>
+          <div class="product-info">
+            <span class="product-badge">${panel.badge}</span>
+            <h3>${panel.title}</h3>
+            <p>${panel.desc}</p>
+            <ul class="spec-list">
+              ${panel.specs.map((s) => `<li>${s}</li>`).join("")}
+            </ul>
+            <button type="button" class="btn-gallery" data-open-folder="${panel.folder}">
+              Lihat Foto Panel
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      // Pasang fallback awal pada cover sebelum probing selesai
+      document.querySelectorAll(".cover-img").forEach((img) => {
+        img.addEventListener("error", function handleCoverFallback() {
+          const folder = this.closest(".product-item").dataset.folder;
+          const tryExts = ["jpeg", "png", "webp"];
+          const currentIdx = Number(this.dataset.extIdx || 0);
+          if (currentIdx < tryExts.length) {
+            this.dataset.extIdx = String(currentIdx + 1);
+            this.src = `${BASE_DIR}/${folder}/1.${tryExts[currentIdx]}`;
+          } else {
+            this.removeEventListener("error", handleCoverFallback);
+            this.src = FALLBACK_IMG;
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-open-folder]").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(el.dataset.openFolder, 0));
+      });
+    }
+
+    function renderLightbox() {
+      const panel = PANELS.find((p) => p.folder === activeFolder);
+      const images = galleryStore.get(activeFolder) || [FALLBACK_IMG];
+      activeIndex = ((activeIndex % images.length) + images.length) % images.length;
+
+      lightboxTitleEl.textContent = panel ? panel.title : activeFolder;
+      lightboxCounterEl.textContent = `${activeIndex + 1} / ${images.length}`;
+      lightboxImgEl.src = images[activeIndex];
+      lightboxImgEl.alt = `${panel ? panel.title : activeFolder} — foto ${activeIndex + 1}`;
+
+      lightboxThumbsEl.innerHTML = images.map((src, idx) => `
+        <img
+          src="${src}"
+          alt="Thumbnail ${idx + 1}"
+          class="lightbox-thumb ${idx === activeIndex ? "is-active" : ""}"
+          data-thumb-idx="${idx}"
+        >
+      `).join("");
+
+      lightboxThumbsEl.querySelectorAll(".lightbox-thumb").forEach((thumb) => {
+        thumb.addEventListener("click", () => {
+          activeIndex = Number(thumb.dataset.thumbIdx);
+          renderLightbox();
+        });
+      });
+
+      const showNav = images.length > 1;
+      lightboxPrevEl.style.display = showNav ? "flex" : "none";
+      lightboxNextEl.style.display = showNav ? "flex" : "none";
+    }
+
+    async function openLightbox(folder, startIndex = 0) {
+      activeFolder = folder;
+      activeIndex = startIndex;
+      if (!galleryStore.has(folder)) {
+        const imgs = await discoverFolderImages(folder);
+        galleryStore.set(folder, imgs);
+      }
+      renderLightbox();
+      lightboxEl.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    lightboxCloseEl.addEventListener("click", closeLightbox);
+    lightboxPrevEl.addEventListener("click", () => {
+      activeIndex -= 1;
+      renderLightbox();
+    });
+    lightboxNextEl.addEventListener("click", () => {
+      activeIndex += 1;
+      renderLightbox();
+    });
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl || e.target.classList.contains("lightbox-stage")) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") { activeIndex -= 1; renderLightbox(); }
+      if (e.key === "ArrowRight") { activeIndex += 1; renderLightbox(); }
+    });
+
+    renderCards();
+
+    // Deteksi jumlah foto tiap folder di latar belakang untuk memperbarui badge & cover
+    Promise.all(
+      PANELS.map(async (panel) => {
+        const imgs = await discoverFolderImages(panel.folder);
+        galleryStore.set(panel.folder, imgs);
+
+        const card = document.querySelector(`.product-item[data-folder="${panel.folder}"]`);
+        if (card) {
+          const cover = card.querySelector(".cover-img");
+          const badge = card.querySelector(".gallery-count");
+          if (cover) cover.src = imgs[0];
+          if (badge) {
+            badge.textContent = imgs[0] === FALLBACK_IMG ? "Foto segera" : `${imgs.length} Foto`;
+          }
+        }
+      })
+    );
+  </script>
 
 </body>
 </html>
