@@ -79,7 +79,8 @@
     .product-img {
       width: 220px;
       height: 180px;
-      object-fit: cover;
+      object-fit: contain;
+      padding: 8px;
       border-radius: 8px;
       border: 1px solid #e2e8f0;
       background: #f1f5f9;
@@ -129,6 +130,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
+      margin-top: 18px; /* beri jarak dari teks di atasnya */
       background: #0f172a;
       color: #fff;
       padding: 10px 18px;
@@ -181,83 +183,193 @@
   <div class="page-header">
     <a href="index.html" class="back-link">&larr; Kembali ke Beranda</a>
     <h1>Komponen Listrik</h1>
-    <p>Kabel, sakelar, MCB, lampu LED, dan perlengkapan instalasi standar SNI untuk kebutuhan rumah tangga, komersial, dan industri.</p>
+    <p>Contactor, Motor Controller, dan komponen kelistrikan lainnya.</p>
+
+    <a href="komponen_listrik\CAEUN_20260102.pdf" class="btn-datasheet" download>
+            &#128196; Download Katalog (PDF)
+    </a>
   </div>
 
   <section id="katalog">
     <div class="product-list">
 
-      <!-- Produk 1: Kabel Listrik -->
+      <!-- Produk 1: Auto Start Switch -->
       <article class="product-item">
-        <img src="assets/kabel-sni.jpg" alt="Kabel Listrik NYM & NYY" class="product-img">
+        <img src="komponen_listrik/auto_start_switch/1.png" alt="Auto Start Switch" class="product-img">
         <div class="product-info">
-          <span class="product-badge">Standar SNI</span>
-          <h3>Kabel Listrik NYM &amp; NYY</h3>
-          <p>Kabel instalasi berbahan konduktor tembaga murni dengan isolasi PVC berkualitas tinggi untuk instalasi dalam gedung maupun bawah tanah.</p>
+          <span class="product-badge">Motor Control</span>
+          <h3>Y Auto Start Switch</h3>
+          <p>Sakelar start otomatis Y-Δ yang tersedia dalam tipe tertutup, terbuka, dan performa tinggi yang dilengkapi kontaktor seri U, relai termal proteksi gagal fasa RHU, serta interlock mekanis untuk mencegah korsleting dan meningkatkan keamanan motor listrik.</p>
           <ul class="spec-list">
-            <li>Ukuran: 1.5 mm² – 16 mm²</li>
-            <li>Tegangan: 300/500V &amp; 0.6/1kV</li>
-            <li>Sertifikasi: SNI &amp; LMK</li>
+            <li>Tipe: Tertutup, Terbuka, &amp; Performa Tinggi</li>
+            <li>Komponen: Kontaktor Seri U + Relai RHU</li>
+            <li>Model: Seri 18–300 (YU / YUB / YUO &amp; YN / YNB / YNO)</li>
           </ul>
-          <a href="datasheets/datasheet-kabel-nym-nyy.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
+          <a href="https://tecoie.teco.com.tw/en/product/13" class="btn-datasheet" download>
+            &#128196; Detail Produk
           </a>
         </div>
       </article>
 
-      <!-- Produk 2: MCB -->
+      <!-- Produk 2: Auxiliary Contact -->
       <article class="product-item">
-        <img src="assets/mcb.jpg" alt="MCB Miniature Circuit Breaker" class="product-img">
+        <img src="komponen_listrik/auxiliary_contact/1.png" alt="Auxiliary Contact" class="product-img">
         <div class="product-info">
-          <span class="product-badge">Proteksi</span>
-          <h3>MCB (Miniature Circuit Breaker)</h3>
-          <p>Pengaman otomatis terhadap beban lebih dan hubung singkat untuk distribusi listrik satu fasa maupun tiga fasa di panel rumah dan industri.</p>
+          <span class="product-badge">Motor Control</span>
+          <h3>Auxiliary Contact</h3>
+          <p>Blok kontak bantu (auxiliary contact set) untuk kontaktor magnetik dengan desain kontak ganda, penutup pelindung, serta penanda simbol IEC guna mempermudah pengkabelan kontrol.</p>
           <ul class="spec-list">
-            <li>Arus Nominal: 2A – 63A</li>
-            <li>Kapasitas Pemutusan: 4.5 kA – 10 kA</li>
-            <li>Tipe: 1P, 2P, 3P</li>
+            <li>Konfigurasi: 2 Set &amp; 4 Set Kontak</li>
+            <li>Pemasangan: Atas (Top) &amp; Samping (Side)</li>
+            <li>Sertifikasi: CE, UL, CSA, CNS &amp; ISO</li>
           </ul>
-          <a href="datasheets/datasheet-mcb.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
+          <a href="https://tecoie.teco.com.tw/en/product/9" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
           </a>
         </div>
       </article>
 
-      <!-- Produk 3: Sakelar & Stop Kontak -->
+      <!-- Produk 3: capactior contactor -->
       <article class="product-item">
-        <img src="assets/sakelar.jpg" alt="Sakelar dan Stop Kontak" class="product-img">
+        <img src="komponen_listrik/capacitor_contactor/1.png" alt="Capacitor Contactor" class="product-img">
         <div class="product-info">
-          <span class="product-badge">Instalasi</span>
-          <h3>Sakelar &amp; Stop Kontak</h3>
-          <p>Perangkat sakelar dan stop kontak tahan panas dengan desain modern, kontak kuningan presisi, dan sistem pemasangan inbow maupun outbow.</p>
+          <span class="product-badge">Contactor</span>
+          <h3>Capacitor Contactor</h3>
+          <p>Kontaktor khusus kapasitor (AC 50Hz/60Hz) dengan resistor pembatas arus untuk meredam lonjakan arus saat penyambungan, memperpanjang usia kapasitor, dan mempermudah instalasi panel.</p>
           <ul class="spec-list">
-            <li>Arus: 10A – 16A / 250V</li>
-            <li>Material: Polycarbonate anti-api</li>
-            <li>Standar: SNI</li>
+            <li>Kapasitas: Hingga 36 kVar / 600V</li>
+            <li>Pemasangan: Sekrup &amp; Rel DIN 35 mm</li>
+            <li>Standar: IEC 60947-1 &amp; CNS 14816</li>
           </ul>
-          <a href="datasheets/datasheet-sakelar-stopkontak.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
+          <a href="https://tecoie.teco.com.tw/en/product/14" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
           </a>
         </div>
       </article>
 
-      <!-- Produk 4: Lampu LED -->
+      <!-- Produk 4: CNI Mechanical Interlock -->
       <article class="product-item">
-        <img src="assets/lampu-led.jpg" alt="Lampu LED Industri dan Komersial" class="product-img">
+        <img src="komponen_listrik/cni_mechanical_interlock/1.png" alt="CNI Mechanical Interlock" class="product-img">
         <div class="product-info">
-          <span class="product-badge">Hemat Energi</span>
-          <h3>Lampu LED Komersial &amp; Industri</h3>
-          <p>Solusi pencahayaan efisiensi tinggi dengan daya tahan lama untuk kantor, ruko, gudang, maupun area produksi pabrik.</p>
+          <span class="product-badge">Interlock</span>
+          <h3>CNI CI Mechanical Interlock</h3>
+          <p>Perangkat interlock mekanis untuk kontaktor magnetik AC reversible guna mencegah korsleting akibat kesalahan kerja simultan, dengan rumah plastik tahan benturan dan penutup pelindung keamanan.</p>
           <ul class="spec-list">
-            <li>Daya: 9W – 150W</li>
-            <li>Suhu Warna: 3000K / 4000K / 6500K</li>
-            <li>Proteksi: IP20 – IP65</li>
+            <li>Model: CNI-6, CNI-18, CNI-100, CI-18, CI-35</li>
+            <li>Pemasangan: Depan (Frontal) &amp; Samping (Lateral)</li>
+            <li>Sertifikasi: CE, UL, CSA, CNS &amp; ISO</li>
           </ul>
-          <a href="datasheets/datasheet-lampu-led.pdf" class="btn-datasheet" download>
-            &#128196; Download Datasheet (PDF)
+          <a href="https://tecoie.teco.com.tw/en/product/10" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
           </a>
         </div>
       </article>
+
+      <!-- Produk 5: Coil Drive -->
+      <article class="product-item">
+        <img src="komponen_listrik/coil_drive/1.png" alt="Coil Drive" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Coil Drive</span>
+          <h3>Coil Drive</h3>
+          <p>Perangkat interlock mekanis untuk kontaktor magnetik AC reversible guna mencegah korsleting akibat kesalahan kerja simultan, dengan rumah plastik tahan benturan dan penutup pelindung keamanan.</p>
+          <ul class="spec-list">
+            <li>Model: CNI-6, CNI-18, CNI-100, CI-18, CI-35</li>
+            <li>Pemasangan: Depan (Frontal) &amp; Samping (Lateral)</li>
+            <li>Sertifikasi: CE, UL, CSA, CNS &amp; ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/10" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 6: Electromagnetic Contactor -->
+      <article class="product-item">
+        <img src="komponen_listrik/electromagnetic_contactor/1.png" alt="Electromagnetic Contactor" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Electromagnetic Contactor</span>
+          <h3>Electromagnetic Contactor</h3>
+          <p>Modul penggerak koil kontaktor AC/DC dengan peredam lonjakan bawaan untuk menghemat energi di atas 40%, menghilangkan dengung AC, dan melindungi koil serta motor dari penurunan tegangan.</p>
+          <ul class="spec-list">
+            <li>Kompatibilitas: CN-5 s.d. CU-90</li>
+            <li>Varian: CNE-1B-R, CNE-1E, CNE-1H</li>
+            <li>Sertifikasi: CE, CNS 2930 &amp; ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/11" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 7: H Series Magnetic Switch (Enclosure Type) -->
+      <article class="product-item">
+        <img src="komponen_listrik/h_series_closure/1.png" alt="H Series Magnetic Switch Enclosure Type" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Magnetic Switch</span>
+          <h3>H Series Magnetic Switch (Enclosure Type)</h3>
+          <p>Sakelar magnetik tipe tertutup (enclosure) non-reversing dan reversing sesuai standar IEC 60947, dengan umur pakai elektrik hingga 1 juta operasi serta dukungan ekspansi relai termal, interlock mekanis, dan kontak bantu.</p>
+          <ul class="spec-list">
+            <li>Varian: HU/HN, HUL/HNL/HCL, HUE/HUP/HUF &amp; HUB</li>
+            <li>Proteksi: IP40, IP42, IP65 (Terminal IP20)</li>
+            <li>Sertifikasi: UL, TUV, CSA, RoHS &amp; ISO 14001</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/6" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 8: H Series Magnetic Switch (Open Type) -->
+      <article class="product-item">
+        <img src="komponen_listrik/h_series_open/1.png" alt="H Series Magnetic Switch Open Type" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Magnetic Switch</span>
+          <h3>H Series Magnetic Switch (Open Type)</h3>
+          <p>Sakelar magnetik tipe terbuka (open type) non-reversing dan reversing sesuai standar IEC 60947, dengan umur pakai elektrik hingga 1 juta operasi serta dukungan ekspansi relai termal, interlock mekanis, dan kontak bantu.</p>
+          <ul class="spec-list">
+            <li>Varian: HUO/HNO &amp; HUOL/HNOL/HOCL</li>
+            <li>Proteksi Terminal: IP20 (Kontak Ganda)</li>
+            <li>Sertifikasi: UL, TUV, CSA, RoHS &amp; ISO 14001</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/5" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 9: Manual Motor Starter -->
+      <article class="product-item">
+        <img src="komponen_listrik/manual_motor_starter/1.png" alt="Manual Motor Starter" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Manual Motor Starter</span>
+          <h3>TMS-32R / TMS-63 Manual Motor Starter</h3>
+          <p>Starter motor manual dengan proteksi beban lebih, gagal fasa, dan hubung singkat (trip elektromagnetik 13x Ie), serta dukungan aksesori UVT, shunt trip, dan kontak bantu.</p>
+          <ul class="spec-list">
+            <li>Model: TMS-32S / TMS-63S</li>
+            <li>Proteksi: Termal Adjustable, Gagal Fasa &amp; Korsleting</li>
+            <li>Standar: IEC 60947, EN 60947, UL 60947 &amp; GB 14048</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/15" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Detail Produk
+          </a>
+        </div>
+      </article>
+
+      <!-- Produk 10: ED Motor Control Panel -->
+      <article class="product-item">
+        <img src="komponen_listrik/motor_control/1.png" alt="TECO ED Motor Control Panel SPEECON" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>TECO ED Motor Control Panel (SPEECON)</h3>
+          <p>Panel kontrol kecepatan motor Eddy Current (ED) dengan meter analog rpm (0–1800 rpm), kenop pengatur kecepatan, serta sakelar daya ON/OFF terintegrasi.</p>
+          <ul class="spec-list">
+            <li>Tipe: JVTMBS--R400JK001</li>
+            <li>Sumber Daya: 50/60Hz, 200/220V</li>
+            <li>Indikator: Meter Analog 0–1800 rpm</li>
+          </ul>
+        </div>
+      </article>
+      
 
     </div>
   </section>
