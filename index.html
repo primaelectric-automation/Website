@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Prima Electric — Solusi Kelistrikan Terpercaya</title>
-  <link rel="icon" type="image/jpeg" href="assets/logo.png">
+  <link rel="icon" type="image/png" href="assets/logo.png">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
     html { scroll-behavior: smooth; }
@@ -30,21 +30,29 @@
     }
     .hero { background: #1e293b; color: #fff; text-align: center; padding: 70px 20px; }
     .hero-logos {
-      display: flex;
+      display: inline-flex;
       justify-content: center;
       align-items: center;
       gap: 16px;
-      margin-bottom: 24px;
+      margin: 0 auto 24px;
+      padding: 14px 22px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.22);
       flex-wrap: wrap;
     }
-    .hero-logo { height: 84px; width: auto; border-radius: 10px; object-fit: contain; }
+    .hero-logo,
     .hero-teco {
-      height: 84px;
+      height: 68px;
       width: auto;
-      border-radius: 10px;
-      background: #fff;
-      padding: 8px 14px;
+      border-radius: 8px;
       object-fit: contain;
+      display: block;
+    }
+    .hero-divider {
+      font-size: 1.25rem;
+      font-weight: bold;
+      color: #64748b;
     }
     .hero h1 { font-size: 2.2rem; margin-bottom: 12px; }
     .hero p { max-width: 600px; margin: 0 auto 24px; color: #cbd5e1; }
@@ -201,10 +209,11 @@
   <div class="hero">
     <div class="hero-logos">
       <img class="hero-logo" src="assets/logo.png" alt="Prima Electric">
+      <span class="hero-divider" aria-hidden="true">×</span>
       <img class="hero-teco" src="assets/teco.png" alt="TECO Distributor">
     </div>
     <h1>Solusi Kelistrikan Terpercaya Sejak Tahun 2000</h1>
-    <p>Menyediakan produk dan layanan instalasi listrik berkualitas tinggi untuk kebutuhan rumah tangga, komersial, dan industri.</p>
+    <p>Menyediakan produk dan perakitan panel listrik berkualitas tinggi untuk kebutuhan rumah tangga, komersial, dan industri.</p>
     <a href="#kontak" class="btn">Hubungi Kami</a>
   </div>
 
