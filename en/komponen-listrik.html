@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Electrical Components — Prima Electric</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body { color: #222; line-height: 1.6; background: #f8fafc; }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand .logo { font-size: 1.3rem; font-weight: bold; color: #facc15; }
+    .lang-select {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+
+    .page-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .page-header h1 { font-size: 2rem; margin-bottom: 10px; }
+    .page-header p { max-width: 650px; margin: 0 auto; color: #cbd5e1; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: #facc15;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    section { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .product-item {
+      display: flex;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 20px;
+      align-items: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .product-item:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .product-img {
+      width: 220px;
+      height: 180px;
+      object-fit: contain;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #0f172a;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .product-info h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .product-info p {
+      color: #475569;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .spec-list li::before {
+      content: "• ";
+      color: #eab308;
+      font-weight: bold;
+    }
+
+    .btn-datasheet {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+    .btn-datasheet:hover {
+      background: #1e293b;
+      color: #facc15;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .product-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .product-img {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo.png" alt="Prima Electric Logo">
+      <span class="logo">Prima Electric</span>
+    </a>
+    <select class="lang-select" onchange="if (this.value) window.location.href = this.value;" aria-label="Select Language">
+      <option value="../komponen-listrik.html">ID - Indonesia</option>
+      <option value="komponen-listrik.html" selected>EN - English</option>
+      <option value="../ch/komponen-listrik.html">中文 - Mandarin</option>
+    </select>
+  </header>
+
+  <div class="page-header">
+    <a href="../index.html" class="back-link">&larr; Back to Home</a>
+    <h1>Electrical Components</h1>
+    <p>Contactors, motor controllers, and other electrical components.</p>
+
+    <a href="../komponen_listrik/CAEUN_20260102.pdf" class="btn-datasheet" download>
+      &#128196; Download Catalog (PDF)
+    </a>
+  </div>
+
+  <section id="katalog">
+    <div class="product-list">
+
+      <!-- Product 1: Electromagnetic Contactor -->
+      <article class="product-item">
+        <img src="../komponen_listrik/electromagnetic_contactor/1.png" alt="Electromagnetic Contactor" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Electromagnetic Contactor</span>
+          <h3>Electromagnetic Contactor</h3>
+          <p>AC/DC contactor coil driver module with built-in surge suppression to save over 40% energy, eliminate AC hum, and protect coils and motors from voltage drops.</p>
+          <ul class="spec-list">
+            <li>Compatibility: CN-5 to CU-90</li>
+            <li>Variants: CNE-1B-R, CNE-1E, CNE-1H</li>
+            <li>Certifications: CE, CNS 2930 &amp; ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/4" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 2: RHU RHN Series Thermal Relay -->
+      <article class="product-item">
+        <img src="../komponen_listrik/thermal_relay/1.png" alt="TECO RHU RHN Series Thermal Relay" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Thermal Relay</span>
+          <h3>RHU / RHN Series Thermal Relay</h3>
+          <p>Thermal overload relay with automatic temperature compensation, phase-failure protection, 1a1b auxiliary contacts, manual/auto reset modes, and IP20 terminal covers.</p>
+          <ul class="spec-list">
+            <li>Current: 0.3A – 185A (Listed up to 336A)</li>
+            <li>Series: RHU-5, RHU-10, RHU-80, RHN-180/300</li>
+            <li>Certifications: UL, TUV, CSA, cULus &amp; cRUus</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/7" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 3: H Series Magnetic Switch (Enclosure Type) -->
+      <article class="product-item">
+        <img src="../komponen_listrik/h_series_closure/1.png" alt="H Series Magnetic Switch Enclosure Type" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Magnetic Switch</span>
+          <h3>H Series Magnetic Switch (Enclosure Type)</h3>
+          <p>Non-reversing and reversing enclosed magnetic switches compliant with IEC 60947, offering up to 1 million electrical operations and support for thermal relays, mechanical interlocks, and auxiliary contacts.</p>
+          <ul class="spec-list">
+            <li>Variants: HU/HN, HUL/HNL/HCL, HUE/HUP/HUF &amp; HUB</li>
+            <li>Protection: IP40, IP42, IP65 (Terminals IP20)</li>
+            <li>Certifications: UL, TUV, CSA, RoHS &amp; ISO 14001</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/6" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 4: H Series Magnetic Switch (Open Type) -->
+      <article class="product-item">
+        <img src="../komponen_listrik/h_series_open/1.png" alt="H Series Magnetic Switch Open Type" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Magnetic Switch</span>
+          <h3>H Series Magnetic Switch (Open Type)</h3>
+          <p>Non-reversing and reversing open-type magnetic switches compliant with IEC 60947, offering up to 1 million electrical operations and support for thermal relays, mechanical interlocks, and auxiliary contacts.</p>
+          <ul class="spec-list">
+            <li>Variants: HUO/HNO &amp; HUOL/HNOL/HOCL</li>
+            <li>Terminal Protection: IP20 (Twin Contacts)</li>
+            <li>Certifications: UL, TUV, CSA, RoHS &amp; ISO 14001</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/5" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 5: Auxiliary Contact -->
+      <article class="product-item">
+        <img src="../komponen_listrik/auxiliary_contact/1.png" alt="Auxiliary Contact" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>Auxiliary Contact</h3>
+          <p>Auxiliary contact blocks for magnetic contactors with twin-contact design, protective covers, and IEC symbol markings to simplify control wiring.</p>
+          <ul class="spec-list">
+            <li>Configuration: 2-Set &amp; 4-Set Contacts</li>
+            <li>Mounting: Top &amp; Side</li>
+            <li>Certifications: CE, UL, CSA, CNS &amp; ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/9" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 6: Reversing Contactor (CL-10F) -->
+      <article class="product-item">
+        <img src="../komponen_listrik/reversing_contactor/1.png" alt="TECO Reversing Contactor CL-10F" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>Reversing Contactor (CL-10F)</h3>
+          <p>Reversing AC magnetic contactor with an integrated mechanical interlock mechanism for safe forward/reverse electric motor control.</p>
+          <ul class="spec-list">
+            <li>Type: Reversing AC Magnetic Contactor</li>
+            <li>Key Feature: Integrated Mechanical Interlock</li>
+            <li>Application: Motor direction control (Forward/Reverse)</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/page/279" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 7: Auto Start Switch -->
+      <article class="product-item">
+        <img src="../komponen_listrik/auto_start_switch/1.png" alt="Auto Start Switch" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>Star Delta Auto Start Switch</h3>
+          <p>Automatic Y-Δ starter switches available in enclosed, open, and high-performance types equipped with U-series contactors, RHU phase-failure thermal relays, and mechanical interlocks to prevent short circuits and improve motor safety.</p>
+          <ul class="spec-list">
+            <li>Types: Enclosed, Open &amp; High-Performance</li>
+            <li>Components: U-Series Contactor + RHU Relay</li>
+            <li>Models: Series 18–300 (YU / YUB / YUO &amp; YN / YNB / YNO)</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/13" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 8: Capacitor Contactor -->
+      <article class="product-item">
+        <img src="../komponen_listrik/capacitor_contactor/1.png" alt="Capacitor Contactor" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Contactor</span>
+          <h3>Capacitor Contactor</h3>
+          <p>Dedicated capacitor contactor (AC 50Hz/60Hz) with current-limiting resistors to suppress inrush currents during switching, extend capacitor life, and simplify panel installation.</p>
+          <ul class="spec-list">
+            <li>Capacity: Up to 36 kVar / 600V</li>
+            <li>Mounting: Screw &amp; 35 mm DIN Rail</li>
+            <li>Standards: IEC 60947-1 &amp; CNS 14816</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/14" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 9: CNI Mechanical Interlock -->
+      <article class="product-item">
+        <img src="../komponen_listrik/cni_mechanical_interlock/1.png" alt="CNI Mechanical Interlock" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Interlock</span>
+          <h3>CNI CI Mechanical Interlock</h3>
+          <p>Mechanical interlock device for reversible AC magnetic contactors to prevent short circuits from simultaneous operation, featuring impact-resistant plastic housings and safety covers.</p>
+          <ul class="spec-list">
+            <li>Models: CNI-6, CNI-18, CNI-100, CI-18, CI-35</li>
+            <li>Mounting: Frontal &amp; Lateral</li>
+            <li>Certifications: CE, UL, CSA, CNS &amp; ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/10" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 10: Coil Drive -->
+      <article class="product-item">
+        <img src="../komponen_listrik/coil_drive/1.png" alt="Coil Drive" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Coil Drive</span>
+          <h3>Coil Drive</h3>
+          <p>Coil drive and interlock accessory designed for AC magnetic contactor assemblies with durable housings and protective covers.</p>
+          <ul class="spec-list">
+            <li>Models: CNI-6, CNI-18, CNI-100, CI-18, CI-35</li>
+            <li>Mounting: Frontal &amp; Lateral</li>
+            <li>Certifications: CE, UL, CSA, CNS &amp; ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/11" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 11: Manual Motor Starter -->
+      <article class="product-item">
+        <img src="../komponen_listrik/manual_motor_starter/1.png" alt="Manual Motor Starter" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Manual Motor Starter</span>
+          <h3>TMS-32R / TMS-63 Manual Motor Starter</h3>
+          <p>Manual motor starter with overload, phase-failure, and short-circuit protection (13x Ie electromagnetic trip), supporting UVT, shunt trip, and auxiliary contact accessories.</p>
+          <ul class="spec-list">
+            <li>Models: TMS-32S / TMS-63S</li>
+            <li>Protection: Adjustable Thermal, Phase-Failure &amp; Short Circuit</li>
+            <li>Standards: IEC 60947, EN 60947, UL 60947 &amp; GB 14048</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/15" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 12: ED Motor Control Panel -->
+      <article class="product-item">
+        <img src="../komponen_listrik/motor_control/1.png" alt="TECO ED Motor Control Panel SPEECON" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>TECO ED Motor Control Panel (SPEECON)</h3>
+          <p>Eddy Current (ED) motor speed control panel with analog rpm meter (0–1800 rpm), speed adjustment knob, and integrated ON/OFF power switch.</p>
+          <ul class="spec-list">
+            <li>Type: JVTMBS--R400JK001</li>
+            <li>Power Supply: 50/60Hz, 200/220V</li>
+            <li>Indicator: Analog Meter 0–1800 rpm</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- Product 13: RAU RAM Series Control Relay -->
+      <article class="product-item">
+        <img src="../komponen_listrik/relay/1.png" alt="TECO RAU RAM Series Control Relay" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Control Relay</span>
+          <h3>RAU / RAM Series Control Relay</h3>
+          <p>Control relays for single-power circuits with 4 built-in auxiliary contact sets (expandable to 6 or 8 sets), twin contacts, protective covers, and screw or DIN-rail mounting.</p>
+          <ul class="spec-list">
+            <li>Models: RAU-4, RAM-4, RAM-4K (DC)</li>
+            <li>Contacts: 4 Sets (Expandable to 6 / 8 Sets)</li>
+            <li>Certifications: CE, UL, CSA, CNS &amp; ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/8" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 14: CSS Series Surge Absorber -->
+      <article class="product-item">
+        <img src="../komponen_listrik/surge_absorber/1.png" alt="TECO CSS Series Surge Absorber" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Surge Absorber</span>
+          <h3>CSS Series Surge Absorber</h3>
+          <p>Voltage surge absorbers for U-series magnetic contactor coil terminals to protect surrounding electronics from false actuation and switching damage.</p>
+          <ul class="spec-list">
+            <li>Models: CSS-1, CSS-2 (RC &amp; Varistor Types)</li>
+            <li>Environment: -5 to 55 °C, Max. 2000 m</li>
+            <li>Indicator: Coil Voltage Status LED</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/12" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; Product Details
+          </a>
+        </div>
+      </article>
+
+      <!-- Product 15: Dry-Type 3-Phase Transformer -->
+      <article class="product-item">
+        <img src="../komponen_listrik/trafo/1.png" alt="3-Phase Dry-Type Transformer" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Transformer</span>
+          <h3>3-Phase Dry-Type Transformer</h3>
+          <p>Dry-type three-phase transformer with a 3-limb core construction and enclosed winding insulation, suitable for power distribution, voltage matching, and industrial control panels.</p>
+          <ul class="spec-list">
+            <li>Type: 3-Phase, Dry-Type (Oil-Free)</li>
+            <li>Construction: 3-Limb Core with Terminal Busbars</li>
+            <li>Applications: Electrical Panels &amp; Industrial Motor Starters</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Prima Electric. All rights reserved.
+  </footer>
+
+</body>
+</html>

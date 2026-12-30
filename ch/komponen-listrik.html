@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电气元件 — Prima Electric</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif; }
+    body { color: #222; line-height: 1.6; background: #f8fafc; }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand .logo { font-size: 1.3rem; font-weight: bold; color: #facc15; }
+    .lang-select {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+
+    .page-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .page-header h1 { font-size: 2rem; margin-bottom: 10px; }
+    .page-header p { max-width: 650px; margin: 0 auto; color: #cbd5e1; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: #facc15;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    section { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .product-item {
+      display: flex;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 20px;
+      align-items: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .product-item:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .product-img {
+      width: 220px;
+      height: 180px;
+      object-fit: contain;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #0f172a;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .product-info h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .product-info p {
+      color: #475569;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .spec-list li::before {
+      content: "• ";
+      color: #eab308;
+      font-weight: bold;
+    }
+
+    .btn-datasheet {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 18px;
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: bold;
+      transition: background 0.2s ease;
+    }
+    .btn-datasheet:hover {
+      background: #1e293b;
+      color: #facc15;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .product-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .product-img {
+        width: 100%;
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo.png" alt="Prima Electric 标志">
+      <span class="logo">Prima Electric</span>
+    </a>
+    <select class="lang-select" onchange="if (this.value) window.location.href = this.value;" aria-label="选择语言">
+      <option value="../komponen-listrik.html">ID - Indonesia</option>
+      <option value="../en/komponen-listrik.html">EN - English</option>
+      <option value="komponen-listrik.html" selected>中文 - Mandarin</option>
+    </select>
+  </header>
+
+  <div class="page-header">
+    <a href="../index.html" class="back-link">&larr; 返回首页</a>
+    <h1>电气元件</h1>
+    <p>接触器、电机控制器及其他电气元件。</p>
+
+    <a href="../komponen_listrik/CAEUN_20260102.pdf" class="btn-datasheet" download>
+      &#128196; 下载产品目录 (PDF)
+    </a>
+  </div>
+
+  <section id="katalog">
+    <div class="product-list">
+
+      <!-- 产品 1: 电磁接触器 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/electromagnetic_contactor/1.png" alt="电磁接触器" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Electromagnetic Contactor</span>
+          <h3>电磁接触器</h3>
+          <p>内置浪涌抑制功能的交/直流接触器线圈驱动模块，可节能 40% 以上、消除交流嗡鸣，并保护线圈与电机免受电压跌落影响。</p>
+          <ul class="spec-list">
+            <li>兼容性：CN-5 至 CU-90</li>
+            <li>型号：CNE-1B-R、CNE-1E、CNE-1H</li>
+            <li>认证：CE、CNS 2930 及 ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/4" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 2: RHU RHN 系列热继电器 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/thermal_relay/1.png" alt="TECO RHU RHN 系列热继电器" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Thermal Relay</span>
+          <h3>RHU / RHN 系列热过载继电器</h3>
+          <p>具备自动温度补偿、缺相保护、1a1b 辅助触点、手动/自动复位模式及 IP20 端子护盖的热过载继电器。</p>
+          <ul class="spec-list">
+            <li>电流范围：0.3A – 185A（认证可达 336A）</li>
+            <li>系列：RHU-5、RHU-10、RHU-80、RHN-180/300</li>
+            <li>认证：UL、TUV、CSA、cULus 及 cRUus</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/7" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 3: H 系列电磁开关（箱体式） -->
+      <article class="product-item">
+        <img src="../komponen_listrik/h_series_closure/1.png" alt="H 系列电磁开关箱体式" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Magnetic Switch</span>
+          <h3>H 系列电磁开关（箱体式）</h3>
+          <p>符合 IEC 60947 标准的不可逆与可逆箱体式电磁开关，电气寿命高达 100 万次，支持扩展热继电器、机械互锁及辅助触点。</p>
+          <ul class="spec-list">
+            <li>型号：HU/HN、HUL/HNL/HCL、HUE/HUP/HUF 及 HUB</li>
+            <li>防护等级：IP40、IP42、IP65（端子 IP20）</li>
+            <li>认证：UL、TUV、CSA、RoHS 及 ISO 14001</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/6" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 4: H 系列电磁开关（开放式） -->
+      <article class="product-item">
+        <img src="../komponen_listrik/h_series_open/1.png" alt="H 系列电磁开关开放式" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Magnetic Switch</span>
+          <h3>H 系列电磁开关（开放式）</h3>
+          <p>符合 IEC 60947 标准的不可逆与可逆开放式电磁开关，电气寿命高达 100 万次，支持扩展热继电器、机械互锁及辅助触点。</p>
+          <ul class="spec-list">
+            <li>型号：HUO/HNO 及 HUOL/HNOL/HOCL</li>
+            <li>端子防护：IP20（双触点）</li>
+            <li>认证：UL、TUV、CSA、RoHS 及 ISO 14001</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/5" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 5: 辅助触点 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/auxiliary_contact/1.png" alt="辅助触点" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>辅助触点模块</h3>
+          <p>适用于磁力接触器的辅助触点组，采用双触点设计、防护盖及 IEC 符号标识，便于控制回路接线。</p>
+          <ul class="spec-list">
+            <li>配置：2 组及 4 组触点</li>
+            <li>安装方式：顶部安装及侧部安装</li>
+            <li>认证：CE、UL、CSA、CNS 及 ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/9" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 6: 可逆接触器 (CL-10F) -->
+      <article class="product-item">
+        <img src="../komponen_listrik/reversing_contactor/1.png" alt="TECO 可逆接触器 CL-10F" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>可逆接触器 (CL-10F)</h3>
+          <p>集成机械互锁机构的可逆交流磁力接触器，用于安全控制电动机的正反转运行。</p>
+          <ul class="spec-list">
+            <li>类型：可逆交流磁力接触器</li>
+            <li>核心特性：集成机械互锁</li>
+            <li>应用：电机转向控制（正转/反转）</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/page/279" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 7: 星三角自动启动开关 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/auto_start_switch/1.png" alt="星三角自动启动开关" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>星三角自动启动开关</h3>
+          <p>提供箱体式、开放式及高性能 Y-Δ 自动启动开关，配备 U 系列接触器、RHU 缺相热继电器及机械互锁，防止短路并提升电机安全性。</p>
+          <ul class="spec-list">
+            <li>类型：箱体式、开放式及高性能</li>
+            <li>组件：U 系列接触器 + RHU 继电器</li>
+            <li>型号：18–300 系列（YU / YUB / YUO 及 YN / YNB / YNO）</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/13" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 8: 电容器接触器 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/capacitor_contactor/1.png" alt="电容器接触器" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Contactor</span>
+          <h3>电容器接触器</h3>
+          <p>专为电容器设计的接触器（AC 50Hz/60Hz），带限流电阻以抑制合闸浪涌电流、延长电容器寿命并简化柜内安装。</p>
+          <ul class="spec-list">
+            <li>容量：最高 36 kVar / 600V</li>
+            <li>安装：螺丝固定及 35 mm DIN 导轨</li>
+            <li>标准：IEC 60947-1 及 CNS 14816</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/14" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 9: CNI 机械互锁 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/cni_mechanical_interlock/1.png" alt="CNI 机械互锁" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Interlock</span>
+          <h3>CNI CI 机械互锁装置</h3>
+          <p>适用于可逆交流磁力接触器的机械互锁装置，防止同时动作导致短路，配备抗冲击塑料外壳与安全防护盖。</p>
+          <ul class="spec-list">
+            <li>型号：CNI-6、CNI-18、CNI-100、CI-18、CI-35</li>
+            <li>安装：正面安装及侧面安装</li>
+            <li>认证：CE、UL、CSA、CNS 及 ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/10" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 10: 线圈驱动组件 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/coil_drive/1.png" alt="线圈驱动组件" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Coil Drive</span>
+          <h3>线圈驱动组件</h3>
+          <p>适用于交流磁力接触器组合的驱动与互锁配件，具备坚固外壳与安全防护盖。</p>
+          <ul class="spec-list">
+            <li>型号：CNI-6、CNI-18、CNI-100、CI-18、CI-35</li>
+            <li>安装：正面安装及侧面安装</li>
+            <li>认证：CE、UL、CSA、CNS 及 ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/11" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 11: 手动电机启动器 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/manual_motor_starter/1.png" alt="手动电机启动器" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Manual Motor Starter</span>
+          <h3>TMS-32R / TMS-63 手动电机启动器</h3>
+          <p>具备过载、缺相及短路保护（13x Ie 电磁脱扣）的手动电机启动器，支持欠压脱扣器、分励脱扣器及辅助触点附件。</p>
+          <ul class="spec-list">
+            <li>型号：TMS-32S / TMS-63S</li>
+            <li>保护：可调热脱扣、缺相及短路</li>
+            <li>标准：IEC 60947、EN 60947、UL 60947 及 GB 14048</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/15" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 12: ED 电机控制面板 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/motor_control/1.png" alt="TECO ED 电机控制面板 SPEECON" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Motor Control</span>
+          <h3>TECO ED 电机控制面板 (SPEECON)</h3>
+          <p>涡流 (ED) 电机调速控制面板，配备模拟转速表（0–1800 rpm）、调速旋钮及集成电源开关。</p>
+          <ul class="spec-list">
+            <li>型号：JVTMBS--R400JK001</li>
+            <li>电源：50/60Hz，200/220V</li>
+            <li>指示：0–1800 rpm 模拟表计</li>
+          </ul>
+        </div>
+      </article>
+
+      <!-- 产品 13: RAU RAM 系列控制继电器 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/relay/1.png" alt="TECO RAU RAM 系列控制继电器" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Control Relay</span>
+          <h3>RAU / RAM 系列控制继电器</h3>
+          <p>适用于单电源回路的控制继电器，标配 4 组辅助触点（可扩展至 6 或 8 组），采用双触点与防护盖，支持螺丝或 DIN 导轨安装。</p>
+          <ul class="spec-list">
+            <li>型号：RAU-4、RAM-4、RAM-4K (DC)</li>
+            <li>触点：4 组（可扩展至 6 / 8 组）</li>
+            <li>认证：CE、UL、CSA、CNS 及 ISO</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/8" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 14: CSS 系列浪涌吸收器 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/surge_absorber/1.png" alt="TECO CSS 系列浪涌吸收器" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Surge Absorber</span>
+          <h3>CSS 系列浪涌吸收器</h3>
+          <p>用于 U 系列磁力接触器线圈端子的电压浪涌吸收器，保护周边电子回路免受误动作及开关浪涌损坏。</p>
+          <ul class="spec-list">
+            <li>型号：CSS-1、CSS-2（RC 型及压敏电阻型）</li>
+            <li>环境：-5 至 55 °C，最高海拔 2000 m</li>
+            <li>指示：线圈电压状态 LED</li>
+          </ul>
+          <a href="https://tecoie.teco.com.tw/en/product/12" class="btn-datasheet" target="_blank" rel="noopener noreferrer">
+            &#128196; 产品详情
+          </a>
+        </div>
+      </article>
+
+      <!-- 产品 15: 三相干式变压器 -->
+      <article class="product-item">
+        <img src="../komponen_listrik/trafo/1.png" alt="三相干式变压器" class="product-img">
+        <div class="product-info">
+          <span class="product-badge">Transformer</span>
+          <h3>三相干式变压器</h3>
+          <p>采用三柱铁芯结构与封闭绕组绝缘的三相干式变压器，适用于配电、电压匹配及工业控制柜。</p>
+          <ul class="spec-list">
+            <li>类型：三相、干式（无油）</li>
+            <li>结构：三柱铁芯配端子铜排</li>
+            <li>应用：配电柜及工业电机启动器</li>
+          </ul>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2026 Prima Electric. 版权所有。
+  </footer>
+
+</body>
+</html>

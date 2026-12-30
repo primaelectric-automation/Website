@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>配电柜与分配系统 — Prima Electric</title>
+  <link rel="icon" type="image/png" href="../assets/logo.png">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, "Microsoft YaHei", "PingFang SC", sans-serif; }
+    body { color: #222; line-height: 1.6; background: #f8fafc; }
+
+    header {
+      background: #0f172a;
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand img { height: 42px; width: auto; border-radius: 6px; object-fit: contain; }
+    .brand .logo { font-size: 1.3rem; font-weight: bold; color: #facc15; }
+    .lang-select {
+      background: #1e293b;
+      color: #facc15;
+      border: 1px solid #facc15;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      cursor: pointer;
+      outline: none;
+    }
+    .lang-select option { background: #0f172a; color: #fff; }
+
+    .page-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 40px 20px;
+      text-align: center;
+    }
+    .page-header h1 { font-size: 2rem; margin-bottom: 10px; }
+    .page-header p { max-width: 650px; margin: 0 auto; color: #cbd5e1; }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 16px;
+      color: #facc15;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: bold;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    section { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+
+    .product-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .product-item {
+      display: flex;
+      gap: 24px;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      overflow: hidden;
+      padding: 20px;
+      align-items: center;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .product-item:hover {
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      transform: translateY(-2px);
+    }
+
+    .gallery-trigger {
+      position: relative;
+      width: 240px;
+      height: 185px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+      background: #f1f5f9;
+      flex-shrink: 0;
+      cursor: pointer;
+      padding: 0;
+    }
+    .gallery-trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+    .gallery-trigger:hover img {
+      transform: scale(1.04);
+    }
+    .gallery-count {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      background: rgba(15, 23, 42, 0.85);
+      color: #facc15;
+      font-size: 0.78rem;
+      font-weight: bold;
+      padding: 3px 9px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    .product-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .product-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: bold;
+      color: #0f172a;
+      background: #facc15;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+    .product-info h3 {
+      font-size: 1.25rem;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+    .product-info p {
+      color: #475569;
+      margin-bottom: 12px;
+      font-size: 0.95rem;
+    }
+    .spec-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .spec-list li::before {
+      content: "• ";
+      color: #eab308;
+      font-weight: bold;
+    }
+
+    .btn-gallery {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 0.88rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .btn-gallery:hover {
+      background: #1e293b;
+      color: #facc15;
+    }
+
+    /* 灯箱图库弹窗 */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.92);
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 9999;
+      padding: 20px;
+    }
+    .lightbox.is-open {
+      display: flex;
+    }
+    .lightbox-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #fff;
+      gap: 16px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .lightbox-title {
+      font-size: 1.05rem;
+      font-weight: bold;
+    }
+    .lightbox-counter {
+      color: #facc15;
+      font-size: 0.92rem;
+      font-weight: bold;
+      white-space: nowrap;
+    }
+    .lightbox-close {
+      background: rgba(30, 41, 59, 0.9);
+      color: #fff;
+      border: 1px solid #475569;
+      width: 40px;
+      height: 40px;
+      border-radius: 8px;
+      font-size: 1.4rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .lightbox-close:hover {
+      color: #facc15;
+      border-color: #facc15;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 1100px;
+      width: 100%;
+      margin: 14px auto;
+      min-height: 0;
+    }
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.5);
+      background: #0f172a;
+    }
+    .lightbox-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      border: 1px solid #475569;
+      width: 48px;
+      height: 56px;
+      border-radius: 10px;
+      font-size: 1.6rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-nav:hover {
+      color: #facc15;
+      border-color: #facc15;
+    }
+    .lightbox-prev { left: 10px; }
+    .lightbox-next { right: 10px; }
+
+    .lightbox-thumbs {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 6px 2px;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      justify-content: center;
+    }
+    .lightbox-thumb {
+      width: 76px;
+      height: 54px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      opacity: 0.6;
+      cursor: pointer;
+      flex-shrink: 0;
+      background: #1e293b;
+    }
+    .lightbox-thumb:hover {
+      opacity: 0.9;
+    }
+    .lightbox-thumb.is-active {
+      border-color: #facc15;
+      opacity: 1;
+    }
+
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.9rem;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 700px) {
+      .product-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .gallery-trigger {
+        width: 100%;
+        height: 210px;
+      }
+      .lightbox-nav {
+        width: 40px;
+        height: 46px;
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="../index.html">
+      <img src="../assets/logo.png" alt="Prima Electric 标志">
+      <span class="logo">Prima Electric</span>
+    </a>
+    <select class="lang-select" onchange="if (this.value) window.location.href = this.value;" aria-label="选择语言">
+      <option value="../panel-distribusi.html">ID - Indonesia</option>
+      <option value="../en/panel-distribusi.html">EN - English</option>
+      <option value="panel-distribusi.html" selected>中文 - Mandarin</option>
+    </select>
+  </header>
+
+  <div class="page-header">
+    <a href="../index.html" class="back-link">&larr; 返回首页</a>
+    <h1>配电柜与分配系统</h1>
+    <p>为楼宇及工厂提供安全、整齐且符合标准的配电柜组装与维护服务。</p>
+  </div>
+
+  <section id="katalog">
+    <div class="product-list" id="productList"></div>
+  </section>
+
+  <!-- 灯箱图库弹窗 -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-top">
+      <div>
+        <div class="lightbox-title" id="lightboxTitle">配电柜图库</div>
+        <div class="lightbox-counter" id="lightboxCounter">1 / 1</div>
+      </div>
+      <button type="button" class="lightbox-close" id="lightboxClose" aria-label="关闭图库">&times;</button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="上一张图片">&#8249;</button>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg">
+      <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="下一张图片">&#8250;</button>
+    </div>
+
+    <div class="lightbox-thumbs" id="lightboxThumbs"></div>
+  </div>
+
+  <footer>
+    &copy; 2026 Prima Electric. 版权所有。
+  </footer>
+
+  <script>
+    const BASE_DIR = "../panel_listrik";
+    const FALLBACK_IMG = "../assets/panel-distribusi.jpeg";
+    const EXTENSIONS = ["jpg", "jpeg", "png", "webp"];
+    const MAX_PHOTOS_PER_FOLDER = 12;
+
+    const PANELS = [
+      {
+        folder: "panel_distribusi",
+        badge: "主配电",
+        title: "主配电柜与分配电柜 (MDP & SDP)",
+        desc: "适用于高层建筑、商业中心及工业设施的主配电与分配电柜，配备 MCCB 保护与铜排母线。",
+        specs: ["电压：380/400V 三相", "电流：250A – 2500A", "箱体：静电喷涂 IP42 – IP54"]
+      },
+      {
+        folder: "panel_ats_amf",
+        badge: "备用电源",
+        title: "ATS / AMF 柜（发电机自动切换）",
+        desc: "市电与发电机之间的自动电源切换系统，确保楼宇和工厂在关键时刻电力连续不中断。",
+        specs: ["控制：自动切换与启停", "互锁：机械与电气互锁", "容量：按负载定制"]
+      },
+      {
+        folder: "pnel_cos_manual",
+        badge: "手动切换",
+        title: "手动 COS 转换开关柜",
+        desc: "用于在主电源与备用电源之间手动切换的隔离开关柜，满足可控运行需求。",
+        specs: ["操作：手动转换开关", "保护：电源间安全隔离", "应用：楼宇与维修车间"]
+      },
+      {
+        folder: "panel_kapasitor_bank",
+        badge: "能效优化",
+        title: "电容补偿柜 (APFC)",
+        desc: "自动功率因数补偿柜，用于降低无功罚款、稳定电压并优化变压器容量利用率。",
+        specs: ["目标功率因数：≥ 0.95 – 0.99", "控制器：数字多级 APFC", "保护：熔断器/微型断路器与散热风扇"]
+      },
+      {
+        folder: "panel_kontrol_motor",
+        badge: "电机控制",
+        title: "电机控制柜",
+        desc: "工业电动机启动与保护柜，配备接触器、热过载继电器及本地状态指示。",
+        specs: ["保护：过载与短路保护", "控制：按钮 / 转换开关", "集成：互锁与报警"]
+      },
+      {
+        folder: "panel_star_delta",
+        badge: "电机启动",
+        title: "星三角启动柜",
+        desc: "三相异步电动机分级启动回路，用于抑制中等负载的启动冲击电流。",
+        specs: ["方式：星三角定时器", "应用：水泵、风机、空压机", "元件：接触器与定时器"]
+      },
+      {
+        folder: "panel_mcc",
+        badge: "控制中心",
+        title: "MCC 电机控制中心柜",
+        desc: "模块化隔室设计，集中分配与控制多台电动机，便于快速维护。",
+        specs: ["结构：模块化 / 分隔室", "计量：电流、电压与状态", "标准：工业与工厂级"]
+      },
+      {
+        folder: "panel_kontrol_trafo",
+        badge: "变压器",
+        title: "变压器控制柜",
+        desc: "电力变压器监测与保护柜，涵盖温度指示、跳闸报警及配电系统协同。",
+        specs: ["监测：温度与保护状态", "安全：报警与跳闸互锁", "应用：变电站与高低压设施"]
+      },
+      {
+        folder: "panel_control_time_switch",
+        badge: "定时控制",
+        title: "控制与时控开关柜",
+        desc: "基于可编程定时器/时控开关的自动化负载调度柜，适用于区域照明、水泵或循环系统。",
+        specs: ["控制：自动 / 手动 / 关闭", "元件：时控开关、MCB、继电器", "接线：整齐线槽与标签"]
+      },
+      {
+        folder: "panel_pompa",
+        badge: "定时控制",
+        title: "水泵控制柜",
+        desc: "用于水井、水池或灌溉系统的自动化水泵启停调度柜，具备电机保护与定时控制。",
+        specs: ["控制：自动 / 手动 / 关闭", "元件：时控开关、MCB、继电器", "接线：整齐线槽与标签"]
+      },
+      {
+        folder: "box_panel",
+        badge: "机箱外壳",
+        title: "配电箱体",
+        desc: "用于保护电气元件的箱体，表面处理整齐，适用于室内或室外现场安装。",
+        specs: ["材质：钢板 / 静电喷涂", "定制：按图纸尺寸与开孔", "配件：锁具、密封条与安装件"]
+      }
+    ];
+
+    const productListEl = document.getElementById("productList");
+    const lightboxEl = document.getElementById("lightbox");
+    const lightboxTitleEl = document.getElementById("lightboxTitle");
+    const lightboxCounterEl = document.getElementById("lightboxCounter");
+    const lightboxImgEl = document.getElementById("lightboxImg");
+    const lightboxThumbsEl = document.getElementById("lightboxThumbs");
+    const lightboxCloseEl = document.getElementById("lightboxClose");
+    const lightboxPrevEl = document.getElementById("lightboxPrev");
+    const lightboxNextEl = document.getElementById("lightboxNext");
+
+    const galleryStore = new Map();
+    let activeFolder = null;
+    let activeIndex = 0;
+
+    function probeImage(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => resolve(url);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function discoverFolderImages(folder) {
+      const found = [];
+      for (let i = 1; i <= MAX_PHOTOS_PER_FOLDER; i++) {
+        let matched = null;
+        for (const ext of EXTENSIONS) {
+          const candidate = `${BASE_DIR}/${folder}/${i}.${ext}`;
+          const ok = await probeImage(candidate);
+          if (ok) {
+            matched = ok;
+            break;
+          }
+        }
+        if (matched) {
+          found.push(matched);
+        } else if (i > 1) {
+          break;
+        }
+      }
+      return found.length ? found : [FALLBACK_IMG];
+    }
+
+    function renderCards() {
+      productListEl.innerHTML = PANELS.map((panel) => `
+        <article class="product-item" data-folder="${panel.folder}">
+          <button type="button" class="gallery-trigger" data-open-folder="${panel.folder}" aria-label="打开 ${panel.title} 图库">
+            <img src="${BASE_DIR}/${panel.folder}/1.jpg" alt="${panel.title}" class="cover-img">
+            <span class="gallery-count" data-count-for="${panel.folder}">图库</span>
+          </button>
+          <div class="product-info">
+            <span class="product-badge">${panel.badge}</span>
+            <h3>${panel.title}</h3>
+            <p>${panel.desc}</p>
+            <ul class="spec-list">
+              ${panel.specs.map((s) => `<li>${s}</li>`).join("")}
+            </ul>
+            <button type="button" class="btn-gallery" data-open-folder="${panel.folder}">
+              查看配电柜照片
+            </button>
+          </div>
+        </article>
+      `).join("");
+
+      document.querySelectorAll(".cover-img").forEach((img) => {
+        img.addEventListener("error", function handleCoverFallback() {
+          const folder = this.closest(".product-item").dataset.folder;
+          const tryExts = ["jpeg", "png", "webp"];
+          const currentIdx = Number(this.dataset.extIdx || 0);
+          if (currentIdx < tryExts.length) {
+            this.dataset.extIdx = String(currentIdx + 1);
+            this.src = `${BASE_DIR}/${folder}/1.${tryExts[currentIdx]}`;
+          } else {
+            this.removeEventListener("error", handleCoverFallback);
+            this.src = FALLBACK_IMG;
+          }
+        });
+      });
+
+      document.querySelectorAll("[data-open-folder]").forEach((el) => {
+        el.addEventListener("click", () => openLightbox(el.dataset.openFolder, 0));
+      });
+    }
+
+    function renderLightbox() {
+      const panel = PANELS.find((p) => p.folder === activeFolder);
+      const images = galleryStore.get(activeFolder) || [FALLBACK_IMG];
+      activeIndex = ((activeIndex % images.length) + images.length) % images.length;
+
+      lightboxTitleEl.textContent = panel ? panel.title : activeFolder;
+      lightboxCounterEl.textContent = `${activeIndex + 1} / ${images.length}`;
+      lightboxImgEl.src = images[activeIndex];
+      lightboxImgEl.alt = `${panel ? panel.title : activeFolder} — 图片 ${activeIndex + 1}`;
+
+      lightboxThumbsEl.innerHTML = images.map((src, idx) => `
+        <img
+          src="${src}"
+          alt="缩略图 ${idx + 1}"
+          class="lightbox-thumb ${idx === activeIndex ? "is-active" : ""}"
+          data-thumb-idx="${idx}"
+        >
+      `).join("");
+
+      lightboxThumbsEl.querySelectorAll(".lightbox-thumb").forEach((thumb) => {
+        thumb.addEventListener("click", () => {
+          activeIndex = Number(thumb.dataset.thumbIdx);
+          renderLightbox();
+        });
+      });
+
+      const showNav = images.length > 1;
+      lightboxPrevEl.style.display = showNav ? "flex" : "none";
+      lightboxNextEl.style.display = showNav ? "flex" : "none";
+    }
+
+    async function openLightbox(folder, startIndex = 0) {
+      activeFolder = folder;
+      activeIndex = startIndex;
+      if (!galleryStore.has(folder)) {
+        const imgs = await discoverFolderImages(folder);
+        galleryStore.set(folder, imgs);
+      }
+      renderLightbox();
+      lightboxEl.classList.add("is-open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeLightbox() {
+      lightboxEl.classList.remove("is-open");
+      document.body.style.overflow = "";
+    }
+
+    lightboxCloseEl.addEventListener("click", closeLightbox);
+    lightboxPrevEl.addEventListener("click", () => {
+      activeIndex -= 1;
+      renderLightbox();
+    });
+    lightboxNextEl.addEventListener("click", () => {
+      activeIndex += 1;
+      renderLightbox();
+    });
+    lightboxEl.addEventListener("click", (e) => {
+      if (e.target === lightboxEl || e.target.classList.contains("lightbox-stage")) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!lightboxEl.classList.contains("is-open")) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") { activeIndex -= 1; renderLightbox(); }
+      if (e.key === "ArrowRight") { activeIndex += 1; renderLightbox(); }
+    });
+
+    renderCards();
+
+    Promise.all(
+      PANELS.map(async (panel) => {
+        const imgs = await discoverFolderImages(panel.folder);
+        galleryStore.set(panel.folder, imgs);
+
+        const card = document.querySelector(`.product-item[data-folder="${panel.folder}"]`);
+        if (card) {
+          const cover = card.querySelector(".cover-img");
+          const badge = card.querySelector(".gallery-count");
+          if (cover) cover.src = imgs[0];
+          if (badge) {
+            badge.textContent = imgs[0] === FALLBACK_IMG ? "即将上传" : `${imgs.length} 张照片`;
+          }
+        }
+      })
+    );
+  </script>
+
+</body>
+</html>
